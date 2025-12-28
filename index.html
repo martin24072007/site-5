@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NaLenhaBurguer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rye&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="imgs/Captura de tela 2025-12-26 144037.png" type="image/png">
+
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background-color: #fdf5e6; /* Cor de pergaminho */
+            color: #5d4037; /* Marrom escuro */
+        }
+
+        header {
+            background-color: #8d6e63; /* Marrom médio */
+            color: #fdf5e6;
+            padding: 1.5rem 0;
+            text-align: center;
+            border-bottom: 5px solid #5d4037;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Rye', cursive;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        nav ul {
+            padding: 0;
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 20px;
+        }
+
+        nav a {
+            color: #fdf5e6;
+            text-decoration: none;
+            font-family: 'Rye', cursive;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ffab40; /* Laranja âmbar */
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        #banner {
+            max-width: 900px;
+            margin: 0 auto 50px;
+            text-align: center;
+            border: 10px solid #8d6e63;
+            padding: 10px;
+            background: #c19a6b; /* Cor de madeira */
+        }
+
+        #banner img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #5d4037;
+        }
+
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Rye', cursive;
+            font-size: 2.5rem;
+            color: #8d6e63;
+        }
+
+        .menu-items {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .menu-item {
+            background: #fdf5e6;
+            border: 4px solid #8d6e63;
+            border-radius: 0;
+            padding: 20px;
+            width: 340px;
+            text-align: center;
+            box-shadow: 5px 5px 10px rgba(0,0,0,0.4);
+            transition: transform 0.2s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item img {
+            max-width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border: 2px solid #5d4037;
+            margin-bottom: 20px;
+        }
+
+        .menu-item h3 {
+            font-family: 'Rye', cursive;
+            color: #5d4037;
+            font-size: 1.8rem;
+        }
+
+        .menu-item p {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .menu-item .options {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .menu-item .options label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #5d4037;
+        }
+
+        .menu-item .options select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 0;
+            border: 2px solid #8d6e63;
+            background-color: #fff;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .whatsapp-button {
+            background-color: #a1887f; /* Marrom claro */
+            color: white;
+            border: 2px solid #5d4037;
+            padding: 12px 25px;
+            border-radius: 0;
+            cursor: pointer;
+            font-family: 'Rye', cursive;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #795548; /* Marrom mais escuro */
+        }
+
+        #contato {
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #5d4037;
+            color: #fdf5e6;
+            margin-top: 40px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* --- Estilos Responsivos --- */
+
+        /* Telas médias (tablets) */
+        @media (max-width: 992px) {
+            #banner {
+                max-width: 100%;
+            }
+        }
+
+        /* Telas pequenas (tablets em modo retrato e celulares grandes) */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 0;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+
+            nav a {
+                font-size: 1.3rem;
+            }
+
+            main {
+                padding: 0 15px;
+            }
+
+            #banner {
+                border-width: 5px;
+                margin-bottom: 30px;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+
+            .menu-items {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .menu-item {
+                width: 90%;
+                max-width: 400px;
+            }
+        }
+
+        /* Telas extra pequenas (celulares) */
+        @media (max-width: 480px) {
+            body {
+                font-size: 14px; /* Ajusta a base da fonte */
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 20px;
+            }
+
+            main {
+                margin: 20px auto;
+            }
+
+            .menu-item {
+                padding: 15px;
+            }
+
+            .menu-item h3 {
+                font-size: 1.5rem;
+            }
+
+            .whatsapp-button {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>NaLenhaBurguer</h1>
+        <nav>
+            <ul>
+                <li><a href="#menu">Cardápio</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="banner">
+            <h2>O melhor hamburguer na lenha!</h2>
+            <img src="imgs/Captura de tela 2025-12-26 144037.png" alt="Hamburguer delicioso">
+        </section>
+
+        <section id="menu">
+            <h2>Nosso Cardápio</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <img src="imgs/download.jpg" alt="Hamburguer Clássico">
+                    <h3>Burger Clássico</h3>
+                    <p>Pão artesanal, hambúrguer de 180g na lenha, queijo prato, alface, tomate e nosso molho especial.</p>
+                    <div class="options">
+                        <label>Refrigerante:</label>
+                        <select class="drink-select">
+                            <option value="Nenhum">Nenhum</option>
+                            <option value="Coca-Cola">Coca-Cola</option>
+                            <option value="Guaraná">Guaraná</option>
+                            <option value="Sprite">Sprite</option>
+                        </select>
+                        <label>Molho Extra:</label>
+                        <select class="sauce-select">
+                            <option value="Nenhum">Nenhum</option>
+                            <option value="Maionese Temperada">Maionese Temperada</option>
+                            <option value="Barbecue">Barbecue</option>
+                            <option value="Mostarda e Mel">Mostarda e Mel</option>
+                        </select>
+                    </div>
+                    <button class="whatsapp-button" data-burger="Burger Clássico">Pedir pelo WhatsApp</button>
+                </div>
+                <div class="menu-item">
+                    <img src="imgs/istockphoto-1309352410-612x612.jpg" alt="Hamburguer Especial">
+                    <h3>NaLenha Especial</h3>
+                    <p>Pão de brioche, 2x hambúrgueres de 150g na lenha, queijo cheddar duplo, bacon crocante e cebola caramelizada.</p>
+                    <div class="options">
+                        <label>Refrigerante:</label>
+                        <select class="drink-select">
+                            <option value="Nenhum">Nenhum</option>
+                            <option value="Coca-Cola">Coca-Cola</option>
+                            <option value="Guaraná">Guaraná</option>
+                            <option value="Sprite">Sprite</option>
+                        </select>
+                        <label>Molho Extra:</label>
+                        <select class="sauce-select">
+                            <option value="Nenhum">Nenhum</option>
+                            <option value="Maionese Temperada">Maionese Temperada</option>
+                            <option value="Barbecue">Barbecue</option>
+                            <option value="Mostarda e Mel">Mostarda e Mel</option>
+                        </select>
+                    </div>
+                    <button class="whatsapp-button" data-burger="NaLenha Especial">Pedir pelo WhatsApp</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="sobre">
+            <h2>Sobre Nós</h2>
+            <p>A NaLenhaBurguer nasceu da paixão por hambúrgueres autênticos. Nossos ingredientes são frescos e selecionados, e o segredo do nosso sabor está no preparo na lenha, que garante uma experiência única.</p>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <p>Estamos no iFood ou venha nos visitar: Rua da Gula, nº 123.</p>
+            <button id="contact-whatsapp-button" class="whatsapp-button">Fale Conosco no WhatsApp</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 NaLenhaBurguer. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        console.log("Bem-vindo ao NaLenhaBurguer!");
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        document.querySelectorAll('.menu-item .whatsapp-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const menuItem = this.closest('.menu-item');
+                const burgerName = this.getAttribute('data-burger');
+                const drink = menuItem.querySelector('.drink-select').value;
+                const sauce = menuItem.querySelector('.sauce-select').value;
+                const phoneNumber = '5584996276761';
+
+                let message = `Olá, gostaria de pedir um ${burgerName}`;
+
+                if (drink !== "Nenhum") {
+                    message += ` com ${drink}`;
+                }
+
+                if (sauce !== "Nenhum") {
+                    message += ` e molho extra de ${sauce}`;
+                }
+
+                message += `!`;
+
+                const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+                window.open(whatsappUrl, '_blank');
+            });
+        });
+
+        document.getElementById('contact-whatsapp-button').addEventListener('click', function() {
+            const phoneNumber = '5584996276761';
+            const message = 'gostaria de fazer meu pedido';
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
